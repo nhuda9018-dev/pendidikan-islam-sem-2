@@ -1,0 +1,274 @@
+/* ============================================================
+   Dashboard Pendidikan Islam — Semester 2
+   Tema: Hijau Zamrud & Emas — Visual Menarik
+   ============================================================ */
+
+/* ----- Google Font ----- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ----- CSS Variables ----- */
+:root {
+  --green-dark:    #0d5c2e;
+  --green-mid:     #157a40;
+  --green-light:   #22a05a;
+  --green-pale:    #e8f5ee;
+  --gold:          #d4a017;
+  --gold-light:    #f5d668;
+  --gold-pale:     #fdf6dc;
+  --teal:          #0f7b6c;
+  --teal-light:    #13a991;
+  --bg:            #f0f4f1;
+  --white:         #ffffff;
+  --text-dark:     #0d2b1a;
+  --text-muted:    #5a7a65;
+  --border:        #c2dcc9;
+  --shadow:        rgba(13, 92, 46, 0.12);
+}
+
+/* ----- Reset & Base ----- */
+* { box-sizing: border-box; }
+
+body {
+  background: linear-gradient(160deg, #e8f5ee 0%, #f5f9f6 50%, #fdf6dc 100%);
+  min-height: 100vh;
+  color: var(--text-dark);
+  font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+/* ----- HEADER ----- */
+.dashboard-header {
+  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 55%, var(--teal) 100%);
+  border-bottom: 4px solid var(--gold);
+  box-shadow: 0 4px 20px rgba(13, 92, 46, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Corak geometri latar belakang header */
+.dashboard-header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+.dashboard-header::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: 20%;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: rgba(212, 160, 23, 0.08);
+}
+
+.dashboard-title {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-subtitle {
+  font-size: 0.875rem;
+  color: var(--gold-light);
+  margin-top: 4px;
+  font-weight: 400;
+  position: relative;
+  z-index: 1;
+}
+
+/* ----- CARDS ----- */
+.dashboard-card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px var(--shadow);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+  box-shadow: 0 8px 32px rgba(13, 92, 46, 0.18);
+}
+
+/* Kad kiri — tema hijau */
+.card-topics .dashboard-card-header {
+  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-light) 100%);
+  border-bottom: 3px solid var(--gold);
+}
+
+/* Kad kanan — tema teal */
+.card-tasks .dashboard-card-header {
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+  border-bottom: 3px solid var(--gold-light);
+}
+
+.dashboard-card-header {
+  padding: 0.9rem 1.2rem;
+}
+
+.dashboard-card-header h5 {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--white);
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+/* ----- PROGRESS BAR ----- */
+.progress {
+  background-color: var(--border);
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+#topics-progress-bar {
+  background: linear-gradient(90deg, var(--green-mid), var(--gold)) !important;
+  border-radius: 50px;
+  transition: width 0.4s ease;
+}
+
+#progress-label {
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+/* ----- LIST ITEMS ----- */
+.list-group-item {
+  border-left: none;
+  border-right: none;
+  border-color: var(--border);
+  padding: 0.65rem 0.5rem;
+  background: transparent;
+  transition: background 0.15s;
+}
+
+.list-group-item:first-child { border-top: none; }
+
+.list-group-item:hover {
+  background: var(--green-pale);
+  border-radius: 8px;
+}
+
+/* ----- BADGES ----- */
+.badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0.3em 0.65em;
+  border-radius: 50px;
+}
+
+/* ----- DROPDOWN STATUS ----- */
+.form-select.status-select {
+  font-size: 0.75rem;
+  padding: 0.2rem 1.6rem 0.2rem 0.5rem;
+  border-radius: 50px;
+  border: 1.5px solid var(--border);
+  color: var(--text-dark);
+  background-color: var(--white);
+  cursor: pointer;
+  transition: border-color 0.15s;
+  min-width: 120px;
+}
+
+.form-select.status-select:focus {
+  border-color: var(--green-light);
+  box-shadow: 0 0 0 3px rgba(34, 160, 90, 0.15);
+}
+
+/* ----- BUTANG ----- */
+.btn-tambah-topik {
+  background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+  border: none;
+  color: var(--white);
+  font-weight: 600;
+  border-radius: 50px;
+  transition: opacity 0.2s;
+}
+.btn-tambah-topik:hover { opacity: 0.88; color: var(--white); }
+
+.btn-tambah-tugasan {
+  background: linear-gradient(135deg, var(--teal), var(--teal-light));
+  border: none;
+  color: var(--white);
+  font-weight: 600;
+  border-radius: 50px;
+  transition: opacity 0.2s;
+}
+.btn-tambah-tugasan:hover { opacity: 0.88; color: var(--white); }
+
+.btn-padam {
+  background: transparent;
+  border: 1px solid #e0b0b0;
+  color: #c0392b;
+  border-radius: 50px;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.75rem;
+  transition: all 0.15s;
+  line-height: 1.4;
+}
+.btn-padam:hover {
+  background: #c0392b;
+  color: var(--white);
+  border-color: #c0392b;
+}
+
+/* ----- FORM INPUTS ----- */
+.form-control, .form-select {
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--green-light);
+  box-shadow: 0 0 0 3px rgba(34, 160, 90, 0.15);
+}
+
+/* Borang bahagian bawah kad */
+.form-section {
+  background: var(--green-pale);
+  border-radius: 10px;
+  padding: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.card-tasks .form-section {
+  background: #e6f7f5;
+}
+
+/* ----- LABEL BAB ----- */
+.bab-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ----- DEADLINE TEXT ----- */
+.deadline-text {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ----- MAIN CONTAINER ----- */
+main.container {
+  max-width: 1100px;
+}
+
+/* ----- FOOTER ----- */
+.dashboard-footer {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid var(--border);
+  margin-top: 1rem;
+}
